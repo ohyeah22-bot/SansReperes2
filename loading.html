@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Traitement en cours</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: white;
+      color: black;
+      padding: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Traitement de votre demande</h2>
+<p id="status">Connexion au serveur...</p>
+
+<script>
+  const messages = [
+    "Connexion au serveur...",
+    "Vérification des documents...",
+    "Analyse du dossier...",
+    "Transmission aux autorités..."
+  ];
+
+  let i = 0;
+
+  setInterval(() => {
+    if (i < messages.length) {
+      document.getElementById("status").innerText = messages[i];
+      i++;
+    }
+  }, 3000);
+
+  setTimeout(() => {
+    const pages = ["accepted.html", "refused.html"];
+    const choice = pages[Math.floor(Math.random() * pages.length)];
+    window.location.href = choice;
+  }, 12000);
+</script>
+
+</body>
+</html>
